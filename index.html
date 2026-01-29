@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ክላሲክ ቢውቲ ሀላባ - የሜክ አፕ ትምህርት ቤት</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff7aa2;
+            --primary-dark: #ff5a8c;
+            --secondary: #6c5ce7;
+            --dark: #2d3436;
+            --light: #f7f9fc;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #ff7675;
+            --gray: #636e72;
+            --light-gray: #dfe6e9;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Ethiopic', sans-serif;
+            background: linear-gradient(135deg, #fff5f7, #f8f9fa);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        .dark-mode {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #f0f0f0;
+        }
+
+        .dark-mode .header,
+        .dark-mode .course-card,
+        .dark-mode .testimonial-card,
+        .dark-mode .about-text,
+        .dark-mode .location-text,
+        .dark-mode .footer {
+            background: rgba(30, 30, 46, 0.8);
+            color: #f0f0f0;
+        }
+
+        .dark-mode .section-title h2::after {
+            background: var(--primary);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .header {
+            background: rgba(30, 30, 46, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .dark-mode .logo {
+            color: #ff7aa2;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .dark-mode .nav-links a {
+            color: #e0e0e0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .dark-mode .mobile-toggle {
+            color: #f0f0f0;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.2rem;
+            margin-left: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--light-gray);
+        }
+
+        .dark-mode .theme-toggle {
+            color: #f0f0f0;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.8rem 2rem;
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .dark-mode .section-title h2 {
+            color: #f0f0f0;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .dark-mode .section-subtitle {
+            color: #b0b0b0;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            height: 400px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1.2rem;
+            background: rgba(255, 122, 162, 0.1);
+            border-radius: var(--border-radius);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 122, 162, 0.15);
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .dark-mode .stat-item {
+            background: rgba(255, 122, 162, 0.15);
+        }
+
+        /* Courses Section */
+        .courses {
+            background: var(--light);
+        }
+
+        .dark-mode .courses {
+            background: rgba(30, 30, 46, 0.7);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode .course-card {
+            background: rgba(40, 40, 60, 0.7);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .dark-mode .course-content h3 {
+            color: #f0f0f0;
+        }
+
+        .course-content p {
+            color: var(--gray);
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .dark-mode .course-content p {
+            color: #b0b0b0;
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-duration {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .course-price {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .dark-mode .course-price {
+            color: #ff9dc4;
+        }
+
+        .course-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.5rem;
+            align-self: flex-start;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 6.992 10.16 11.2 10.16 11.2s8.247-4.208 11-11.2c2.76-7 0-14-5.58-18.42-5.58-4.42-13.58-4.42-19.16 0-5.58 4.42-5.58 11.42-2.82 18.42 0 0 0 0 0 0 0 0 0 0 0 0z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        .testimonials .section-title h2 {
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-content {
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .author-info p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* Location Section */
+        .location {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .location-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .location-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .map-container {
+            height: 400px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: rgba(108, 92, 231, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .dark-mode .footer {
+            background: #1a1a2e;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-column p {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .location-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image,
+            .map-container {
+                max-width: 600px;
+                margin: 0 auto;
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.05rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem 0;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .dark-mode .nav-links {
+                background: rgba(30, 30, 46, 0.95);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links a {
+                padding: 1rem 2rem;
+                display: block;
+                border-bottom: 1px solid var(--light-gray);
+            }
+            
+            .dark-mode .nav-links a {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .hero {
+                padding: 100px 0 60px;
+                clip-path: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .logo span {
+                font-size: 1.1rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.95rem;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .course-card {
+                margin-bottom: 1.5rem;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+
+        /* Course Detail Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .dark-mode .modal-content {
+            background: #2d3436;
+            color: #f0f0f0;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.8rem 1.8rem 1rem;
+            position: relative;
+        }
+
+        .modal-header h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .dark-mode .close-modal {
+            color: #f0f0f0;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 0 1.8rem 1.8rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .course-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--gray);
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .dark-mode .detail-label {
+            color: #b0b0b0;
+        }
+
+        .dark-mode .detail-value {
+            color: #ff9dc4;
+        }
+
+        .modal-footer {
+            padding: 0 1.8rem 1.8rem;
+        }
+
+        .enroll-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .enroll-btn:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#home" class="logo">
+                <i class="fas fa-spa"></i>
+                <span>ክላሲክ ቢውቲ ሀላባ</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">ዋና</a>
+                <a href="#about">ስለ ትምህርት ቤቱ</a>
+                <a href="#courses">የሚሰጡ ትምህርቶች</a>
+                <a href="#testimonials">የተማሪዎች አስተያየቶች</a>
+                <a href="#location">አድራሻ</a>
+            </div>
+            <div class="nav-actions">
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>የሜክ አፕ እና ዲኮር ትምህርት ቤት</h1>
+                <p>በሀላባ ውስጥ የሚገኘ የሜክ-አፕ, ፀጉር , አይላሽ እና ጥፍር  ትምህርት ቤት ለማንኛውም ብቁ የሜክ-አፕ አርቲስት ለመሆን የሚያስችል ሙያዊ ትምህርት ይሰጣል።</p>
+                <div class="hero-btns">
+                    <a href="#courses" class="btn"><i class="fas fa-graduation-cap"></i> የትምህርቶቻችንን ይመልከቱ</a>
+                    <a href="#location" class="btn btn-outline"><i class="fas fa-map-marker-alt"></i> አድራሻ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>ስለ ትምህርት ቤታችን</h2>
+                <p class="section-subtitle">ሙያዊ የሜክ አፕ ትምህርት ቤት ከ 2017 ጀምሮ መስጠት የጀመረ ሲሆን እስካሁንም በ 100 የሚቆጠሩ ሰልጣኞችን አሰልጥኑዋል</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text animate">
+                    <h3>ሙያዊ የሜክ አፕ ትምህርት ቤት</h3>
+                    <p>ክላሲክ ቢውቲ ሀላባ ትምህርት ቤት ከ2017 ጀምሮ በሀላባ ውስጥ የሜክ-አፕ, ፀጉር , አይላሽ እና ጥፍ ትምህርቶች በሙያዊ ደረጃ ይሰጣል። በእኛ ትምህርት ቤት የሚሰጥ ትምህርት ለሙያ የሚያስችል እና የዓለም አቀፍ ደረጃ ያለው ነው።</p>
+                    <p>የእኛ ዋና ዓላማ ለእያንዳንዱ ተማሪ ሙያዊ የሜክ አፕ አርቲስት ለመሆን የሚያስችል እና የሚያሳድግ ትምህርት ማግኘት ነው። በእኛ ትምህርት ቤት የሚሰጥ ትምህርት በ45-75 ቀናት ውስጥ ይጠናቀቃል እና ተማሪዎቻችን የሚማሩት ሙሉ በሙያ ነው።</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>1+</h3>
+                            <p>የትምህርት ዓመታት</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>500+</h3>
+                            <p>ተማሪዎች</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>4</h3>
+                            <p>የሚሰጡ ትምህርቶች</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>100%</h3>
+                            <p>ሙያ ለማግኘት</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image animate">
+                    <img src="images/school.webp" alt="ክላሲክ ቢውቲ ሀላባ ትምህርት ቤት">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section courses" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>የሚሰጡ ትምህርቶች</h2>
+                <p class="section-subtitle">የእኛ ሙያዊ የሜክ አፕ ትምህርቶች የሚያስችሉ ናቸው</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card animate" data-course="makeup">
+                    <div class="course-image">
+                        <img src="images/makup.jpg" alt="ሜክ አፕ ትምህርት">
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3>ሜክ-አፕ</h3>
+                        <p>ሙሉ የሜክ አፕ ትምህርት የሚያሳድግ እና ባለሙያ መሆን የሚያስችል የሙያ ደረጃ ያለው ትምህርት ይሁንልኝ</p>
+                        <div class="course-footer">
+                            <div class="course-duration">
+                                <i class="far fa-clock"></i> 45 ቀናት
+                            </div>
+                            <!-- <div class="course-price">2,500 ብር</div> -->
+
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card animate" data-course="nails">
+                    <div class="course-image">
+                        <img src="images/nail.jpg" alt="ናይል ትምህርት">
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3>ጥፍር</h3>
+                        <p>የናይል ዲዛይን እና የናይል አርት ትምህርት የሚያሳድግ እና የሚያሳድግ የሚያስችል የሙያ ደረጃ ያለው ትምህርት ይሁንልኝ</p>
+                        <div class="course-footer">
+                            <div class="course-duration">
+                                <i class="far fa-clock"></i> 45 ቀናት
+                            </div>
+                            <!-- <div class="course-price">2,200 ብር</div> -->
+
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card animate floating" data-course="eyelash">
+                    <div class="course-image">
+                        <img src="images/eyelash.jpg" alt="አይላሽ ትምህርት">
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>አይላሽ</h3>
+                        <p>የአይላሽ ትምህርት የሚያሳድግ እና የሚያሳድግ የሚያስችል የሙያ ደረጃ ያለው ትምህርት ይሁንልኝ</p>
+                        <div class="course-footer">
+                            <div class="course-duration">
+                                <i class="far fa-clock"></i> 45 ቀናት
+                            </div>
+                            <!-- <div class="course-price">2,000 ብር</div> -->
+
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card animate" data-course="hair">
+                    <div class="course-image">
+                        <img src="images/hair.jpg" alt="ሄር ትምህርት">
+                    </div>
+                    <div class="course-content">
+                        <div class="course-icon">
+                            <i class="fas fa-compress-alt"></i>
+                        </div>
+                        <h3>ፀጉር</h3>
+                        <p>የፀጉር ስታይሊንግ እና የሄር ካሪንግ ትምህርት የሚያሳድግ እና የሚያሳድግ የሚያስችል የሙያ ደረጃ ያለው ትምህርት ይሁንልኝ</p>
+                        <div class="course-footer">
+                            <div class="course-duration">
+                                <i class="far fa-clock"></i> 75 ቀናት
+                            </div>
+                            <!-- <div class="course-price">3,500 ብር</div> -->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>የተማሪዎቻችን አስተያየቶች</h2>
+                <p class="section-subtitle">የእኛ ተማሪዎች ያለው ልምምድ</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate">
+                    <div class="testimonial-content">
+                        <p>በክላሲክ ቢውቲ ሀላባ ትምህርት ቤት ያገኘሁት ትምህርት ለሙያ ለመጀመር በጣም ጠቃሚ ነበር። በ45 ቀናት ውስጥ ሙሉ የሜክ አፕ አርቲስት ሆኔያለሁ።</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">አ</div>
+                        <div class="author-info">
+                            <h4>አያና ሙሀመድ</h4>
+                            <p>ሜክ አፕ ተማሪ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate">
+                    <div class="testimonial-content">
+                        <p>ናይል ትምህርት በጣም ጥሩ ነበር። በ75 ቀናት ውስጥ ሙሉ የሄር ስታይሊስት ሆኔያለሁ። አሁን በ ስታይል ስታዲየም እሰራለሁ።</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">በ</div>
+                        <div class="author-info">
+                            <h4>በቀለ ታደሰ</h4>
+                            <p>ሄር ተማሪ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate">
+                    <div class="testimonial-content">
+                        <p>አይላሽ ትምህርት በጣም ጥሩ ነበር። በ45 ቀናት ውስጥ ሙሉ የአይላሽ አርቲስት ሆኔያለሁ። አሁን በሚስጥር ስፔሻሊስት እሰራለሁ።</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ሰ</div>
+                        <div class="author-info">
+                            <h4>ሰላም ጊርማ</h4>
+                            <p>አይላሽ ተማሪ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="section location" id="location">
+        <div class="container">
+            <div class="section-title">
+                <h2>አካባቢ</h2>
+                <p class="section-subtitle">በሀላባ ውስጥ የሚገኘ አካባቢ</p>
+            </div>
+            <div class="location-content">
+                <div class="location-text animate">
+                    <h3>ክላሲክ ቢውቲ ሀላባ ትምህርት ቤት</h3>
+                    <p>በሀላባ,ጀማላ ህንፃ</p>
+                    <p>ከሀላባ ውስጥ በቀላሉ ሊደረስበት የሚችል አካባቢ ላይ እንገኛለን። ለማንኛውም ጥያቄ ወይም ጥንቃቄ ለማድረግ ይደርስ ወይም ይደውሉ።</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>ስልክ ቁጥር</h4>
+                                <p>+251 912 440 426</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>ኢሜይል</h4>
+                                <a href="mailto:info@classicbeauty.com">info@classicbeauty.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>የስራ ሰዓት</h4>
+                                <p>የሰኞ - እሁድ: 8:00 እስከ 6:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container animate">
+                   <iframe 
+  src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d5000!2d38.091784851820876!3d7.311353983228567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2set!4v1701234567890!5m2!1sen!2set"
+  width="100%" 
+  height="450" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ክላሲክ ቢውቲ ሀላባ</h3>
+                    <p>ሀላባ ውስጥ የሚገኘ የሜክ-አፕ, ፀጉር , አይላሽ እና ጥፍር ትምህርት ቤት ለማንኛውም የሚያስደስት የሜክ አፕ አርቲስት ለመሆን የሚያስችል ሙያዊ ትምህርት ይሰጣል።</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>የሚሰጡ ትምህርቶች</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> ሜክ አፕ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> ጥፍር</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> አይላሽ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> ፀጉር</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>አካባቢ</h3>
+                    <ul class="footer-links">
+                      
+                        <li><i class="fas fa-map-marker-alt"></i> ሀላባ ጀማላ ህንፃ</li>
+                     
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>የስራ ሰዓት</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-clock"></i> የሰኞ - እሁድ: 8:00 እስከ 6:00</li>
+                        <li><i class="fas fa-door-closed"></i> የስቅተት: እሁድ</li>
+                        <li><i class="fas fa-phone"></i> ስልክ: +251 911 222 333</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ክላሲክ ቢውቲ ሀላባ ትምህርት ቤት. ሁሉም መብቶች በዚህ የተጠበቁ ናቸው።</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Course Detail Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">ሜክ አፕ ትምህርት</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalDescription">ሙሉ የሜክ አፕ ትምህርት የሚያሳድግ እና የሚያሳድግ የሚያስችል የሙያ ደረጃ ያለው ትምህርት ይሁንልኝ</p>
+                <div class="course-details">
+                    <div class="detail-item">
+                        <span class="detail-label">የትምህርት ጊዜ</span>
+                        <span class="detail-value" id="modalDuration">45 ቀናት</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">ዋጋ</span>
+                        <span class="detail-value" id="modalPrice">2,500 ብር</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">የሚሰጥበት ቀን</span>
+                        <span class="detail-value">የሰኞ - እሁድ</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">የትምህርት ዘርፍ</span>
+                        <span class="detail-value" id="modalCategory">ሜክ አፕ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="enroll-btn">ይዝራሩ <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const closeModal = document.getElementById('closeModal');
+        const courseModal = document.getElementById('courseModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalDuration = document.getElementById('modalDuration');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalCategory = document.getElementById('modalCategory');
+        
+        // Course data
+        const courseData = {
+            makeup: {
+                title: "ሜክ አፕ ትምህርት",
+                description: "ሙሉ የሜክ አፕ ትምህርት የሚያሳድግ እና የሚያሳድግ የሚያስችል የሙያ ደረጃ ያለው ትምህርት ይሁንልኝ",
+                duration: "45 ቀናት",
+                
+                category: "ሜክ አፕ"
+            },
+            nails: {
+                title: "ናይል ትምህርት",
+                description: "የናይል ዲዛይን እና የናይል አርት ትምህርት የሚያሳድግ እና የሚያሳድግ የሚያስችል የሙያ ደረጃ ያለው ትምህርት ይሁንልኝ",
+                duration: "45 ቀናት",
+                price: "",
+                category: "ናይል"
+            },
+            eyelash: {
+                title: "አይላሽ ትምህርት",
+                description: "የአይላሽ ትምህርት የሚያሳድግ እና የሚያሳድግ የሚያስችል የሙያ ደረጃ ያለው ትምህርት ይሁንልኝ",
+                duration: "45 ቀናት",
+                price: "",
+                category: "አይላሽ"
+            },
+            hair: {
+                title: "ሄር ትምህርት",
+                description: "የሄር ስታይሊንግ እና የሄር ካሪንግ ትምህርት የሚያሳድግ እና የሚያሳድግ የሚያስችል የሙያ ደረጃ ያለው ትምህርት ይሁንልኝ",
+                duration: "75 ቀናት",
+                price: "",
+                category: "ሄር"
+            }
+        };
+        
+        mobileToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Theme toggle
+        themeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Course card click handlers
+        document.querySelectorAll('.course-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const courseType = this.getAttribute('data-course');
+                const data = courseData[courseType];
+                
+                modalTitle.textContent = data.title;
+                modalDescription.textContent = data.description;
+                modalDuration.textContent = data.duration;
+                modalPrice.textContent = data.price;
+                modalCategory.textContent = data.category;
+                
+                courseModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            courseModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        
+        // Close modal when clicking outside
+        courseModal.addEventListener('click', function(e) {
+            if (e.target === courseModal) {
+                courseModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Animation on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.animate');
+            elements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    el.classList.add('appear');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+        
+        // Initialize animations on page load
+        document.querySelectorAll('.animate').forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight) {
+                el.classList.add('appear');
+            }
+        });
+        
+        // Floating animation for course cards
+        const floatingElements = document.querySelectorAll('.floating');
+        floatingElements.forEach(el => {
+            el.style.animation = 'floating 4s ease-in-out infinite';
+        });
+        
+        // Form submission
+        document.querySelector('.enroll-btn').addEventListener('click', function() {
+            alert('እንኳን ደስ አላችሁ! የክላሲክ ቢውቲ ሀላባ ትምህርት ቤት ከእርስዎ ጋር ለመገናኘት ይፈልጋል። በትምህርት ቤታችን የስልክ ቁጥር +251 911 222 333 ይደውሉ።');
+            courseModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    </script>
+</body>
+</html>
